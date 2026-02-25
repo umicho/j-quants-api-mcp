@@ -119,6 +119,15 @@ class JQuantsClient:
             if response.status_code == 200:
                 return response.json()
 
+            if response.status_code == 400:
+                # J-Quants API returns 400 with a message (e.g. plan date range)
+                try:
+                    body = response.json()
+                    msg = body.get("message", response.text)
+                except Exception:
+                    msg = response.text
+                raise JQuantsApiMCPError(f"リクエストエラー: {msg}")
+
             if response.status_code == 401:
                 raise AuthenticationError(
                     "APIキーが無効です。JQUANTS_API_KEY を確認してください。"
