@@ -1,4 +1,4 @@
-"""Tool: get_stock_master - 上場銘柄一覧取得。"""
+"""Tool: get_equities_master - 上場銘柄一覧取得。"""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 PATH = "/equities/master"
 
 
-def get_stock_master(
+def get_equities_master(
     client: JQuantsClient,
     code: str | None = None,
     date: str | None = None,

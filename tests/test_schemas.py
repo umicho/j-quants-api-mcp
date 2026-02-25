@@ -7,23 +7,23 @@ from pydantic import ValidationError
 
 from j_quants_api_mcp.schemas import (
     GetFinancialSummaryInput,
-    GetStockMasterInput,
+    GetEquitiesMasterInput,
     GetStockPricesInput,
 )
 
 
-class TestGetStockMasterInput:
+class TestGetEquitiesMasterInput:
     def test_no_params(self):
-        inp = GetStockMasterInput()
+        inp = GetEquitiesMasterInput()
         assert inp.code is None
         assert inp.date is None
 
     def test_with_code(self):
-        inp = GetStockMasterInput(code="27800")
+        inp = GetEquitiesMasterInput(code="27800")
         assert inp.code == "27800"
 
     def test_with_date(self):
-        inp = GetStockMasterInput(date="20250101")
+        inp = GetEquitiesMasterInput(date="20250101")
         assert inp.date == "20250101"
 
 

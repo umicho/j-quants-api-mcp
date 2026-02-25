@@ -5,8 +5,8 @@ from __future__ import annotations
 from pydantic import BaseModel, Field, model_validator
 
 
-class GetStockMasterInput(BaseModel):
-    """get_stock_master の入力スキーマ。"""
+class GetEquitiesMasterInput(BaseModel):
+    """get_equities_master の入力スキーマ。"""
 
     code: str | None = Field(None, description="5桁の銘柄コード (例: 27800)")
     date: str | None = Field(None, description="基準日 (YYYYMMDD or YYYY-MM-DD)")

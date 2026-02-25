@@ -15,7 +15,7 @@ from .schemas import (
     GetDividendsInput,
     GetFinancialSummaryInput,
     GetIndexPricesInput,
-    GetStockMasterInput,
+    GetEquitiesMasterInput,
     GetStockPricesInput,
     GetTradingCalendarInput,
 )
@@ -24,7 +24,7 @@ from .tools.dividends import get_dividends as get_dividends_impl
 from .tools.earnings import get_earnings_calendar as get_earnings_calendar_impl
 from .tools.financials import get_financial_summary as get_financial_summary_impl
 from .tools.indices import get_index_prices as get_index_prices_impl
-from .tools.stock_master import get_stock_master as get_stock_master_impl
+from .tools.stock_master import get_equities_master as get_equities_master_impl
 from .tools.stock_prices import get_stock_prices as get_stock_prices_impl
 
 logging.basicConfig(
@@ -63,7 +63,7 @@ def _handle_api_error(operation: str, e: Exception) -> dict[str, Any]:
 
 
 @mcp.tool()
-def get_stock_master(
+def get_equities_master(
     code: str | None = None,
     date: str | None = None,
 ) -> dict[str, Any]:
@@ -80,12 +80,12 @@ def get_stock_master(
         date: 基準日 (YYYYMMDD or YYYY-MM-DD)
     """
     try:
-        validated = GetStockMasterInput(code=code, date=date)
+        validated = GetEquitiesMasterInput(code=code, date=date)
     except PydanticValidationError as e:
         return _handle_validation_error(e)
 
     try:
-        return get_stock_master_impl(_get_client(), validated.code, validated.date)
+        return get_equities_master_impl(_get_client(), validated.code, validated.date)
     except Exception as e:
         return _handle_api_error("銘柄一覧取得", e)
 
