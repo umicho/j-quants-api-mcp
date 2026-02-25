@@ -72,6 +72,9 @@ def get_stock_master(
     銘柄コードや基準日を指定して上場銘柄の情報（会社名、業種、市場区分等）を取得する。
     パラメータなしで全銘柄一覧を取得可能。
 
+    プラン: Free+ (Free: 2023-12-04〜2025-12-04)
+    データ更新: 日次 17:30頃
+
     Args:
         code: 5桁の銘柄コード (例: 27800)。4桁指定時は普通株式のみ。
         date: 基準日 (YYYYMMDD or YYYY-MM-DD)
@@ -98,6 +101,9 @@ def get_stock_prices(
 
     銘柄コードまたは日付を指定して株価データを取得する。
     code+from+toで期間指定、dateで特定日の全銘柄取得が可能。
+
+    プラン: Free+ (Free: 2023-12-04〜2025-12-04)
+    データ更新: 日次 16:30頃
 
     Args:
         code: 銘柄コード (例: 27800)
@@ -133,6 +139,9 @@ def get_financial_summary(
 
     売上高、営業利益、EPS、配当など四半期決算の財務データを取得する。
 
+    プラン: Free+ (Free: 2023-12-04〜2025-12-04)
+    データ更新: 日次 18:00頃(速報) / 24:30頃(確報)
+
     Args:
         code: 銘柄コード
         date: 開示日 (YYYYMMDD or YYYY-MM-DD)
@@ -158,7 +167,8 @@ def get_dividends(
     """配当金情報を取得する。
 
     権利確定日、配当落ち日、配当金額などの配当データを取得する。
-    注意: Premiumプラン専用エンドポイント。
+
+    プラン: Premiumのみ (Free/Light/Standardでは利用不可)
 
     Args:
         code: 銘柄コード
@@ -191,6 +201,9 @@ def get_earnings_calendar() -> dict[str, Any]:
 
     翌日発表予定の決算情報（銘柄コード、会社名、決算期等）を返す。
     3月期・9月期決算企業のみ対象。REIT除く。
+
+    プラン: Free+
+    データ更新: 不定期 19:00頃
     """
     try:
         return get_earnings_calendar_impl(_get_client())
@@ -207,6 +220,8 @@ def get_trading_calendar(
     """取引カレンダーを取得する。
 
     東証/OSEの営業日・休業日・祝日取引の有無を取得する。
+
+    プラン: Free+ (Free: 2023-12-04〜2025-12-04)
 
     Args:
         hol_div: 祝日区分コード
@@ -241,7 +256,9 @@ def get_index_prices(
     """指数四本値データを取得する。
 
     TOPIX Core30、Large70、東証グロース市場250指数などのOHLCデータを取得する。
-    注意: Standard/Premiumプラン専用。
+
+    プラン: Standard/Premiumのみ (Free/Lightでは利用不可)
+    データ更新: 日次 16:30頃
 
     Args:
         code: 指数コード
